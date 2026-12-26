@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kapadokya Era Sigorta - ARİF AYGÜN Şube Dörtyol</title>
+  <meta name="description" content="Dörtyol Kapadokya Era Sigorta - Kapadokya Era sigorta dörtyol. Numune Evler Mahallesi Şehit A. Gaffar Okan Caddesi No:1 Hatay/Dörtyol." />
+  <style>
+    :root {
+      --bg: #f5f6f7;
+      --surface: #ffffff;
+      --ink: #14181f;
+      --muted: #556070;
+      --line: #dfe4ec;
+      --accent: #1f2937;
+      --accent-2: #0f766e;
+      --gold: #c59b27;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 72px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--accent); color: #fff; font-weight: 800;
+      display: grid; place-items: center; letter-spacing: 0.5px;
+    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; }
+    .brand-sub { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 10px 16px; border-radius: 10px;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 0.88rem;
+    }
+
+    /* Hero */
+    .hero { padding: 64px 0 44px; }
+    .hero-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; padding: 40px; box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 12px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      line-height: 1.15; margin-bottom: 16px;
+    }
+    .hero-desc { max-width: 720px; color: var(--muted); font-size: 1.04rem; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+      border: 1px solid var(--line); cursor: pointer; transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-whatsapp { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+    .btn-ghost { background: #fff; color: var(--ink); }
+
+    .urgency-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 20px 24px; border-radius: 14px;
+      background: #111827; color: #f9fafb; border-left: 5px solid var(--gold);
+    }
+    .urgency-banner strong { font-size: 1.02rem; letter-spacing: 0.02em; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head { margin-bottom: 24px; }
+    .section-head h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem); margin-bottom: 6px;
+    }
+    .section-head p { color: var(--muted); }
+
+    /* Services Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+    .card-link { font-size: 0.88rem; font-weight: 700; color: var(--accent-2); }
+
+    /* Companies */
+    .partners-box {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+    }
+    .partners-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
+    }
+    .partner-pill {
+      padding: 10px 12px; border-radius: 10px; text-align: center;
+      background: #f8fafc; border: 1px solid var(--line);
+      font-weight: 700; font-size: 0.85rem; color: var(--ink);
+    }
+
+    /* About */
+    .about-box {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 32px; box-shadow: var(--shadow);
+    }
+    .about-top {
+      text-align: center; padding-bottom: 20px; margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .about-top .years { font-weight: 700; color: var(--muted); margin-top: 6px; }
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+    .checklist { list-style: none; display: grid; gap: 10px; font-size: 0.94rem; }
+    .checklist li::before { content: "✓ "; color: var(--accent-2); font-weight: 800; }
+
+    /* Contact & Quote */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .agent-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .agent-role { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .agent-name { font-size: 1.15rem; font-weight: 800; margin: 4px 0; }
+    .agent-phone { font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: var(--ink); }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-sm { padding: 10px 14px; font-size: 0.88rem; flex: 1; }
+
+    form {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+      display: grid; gap: 12px;
+    }
+    label { font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--line); font-family: inherit; font-size: 0.94rem;
+    }
+
+    footer {
+      margin-top: 40px; background: #0f172a; color: #cbd5e1;
+      padding: 28px 0; font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 14px;
+    }
+    .footer-dev { font-weight: 700; color: #f8fafc; letter-spacing: 0.04em; }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .hero-card, .about-box { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#anasayfa">
+        <div class="brand-badge">KE</div>
+        <div>
+          <div class="brand-title">Kapadokya Era Sigorta</div>
+          <div class="brand-sub">Dörtyol Sigorta Acentesi • Arif Aygün Şube</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#hizmetler">Sigorta Çeşitleri</a>
+        <a href="#sirketler">Sigorta Şirketleri</a>
+        <a href="#hakkinda">Hakkında</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <a class="nav-cta" href="#teklif">Teklif Al</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="anasayfa">
+      <div class="container">
+        <div class="hero-card">
+          <div class="eyebrow">Dörtyol / Hatay • Sigorta Acentesi</div>
+          <h1>Dörtyol Kapadokya Era Sigorta Kapadokya Era sigorta dörtyol</h1>
+          <p class="hero-desc">
+            Aracınız, eviniz, sağlığınız ve işletmeniz için doğru teminatı hızlıca karşılaştırıyor;
+            poliçeden hasar sürecine kadar şeffaf ve ulaşılabilir acente desteği sunuyoruz.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#teklif">Hızlı Teklif İste</a>
+            <a class="btn btn-ghost" href="#hizmetler">Sigorta Türlerini İncele</a>
+          </div>
+
+          <div class="urgency-banner" id="teklif">
+            <strong>BİZDEN TEKLİF ALMADAN TRAFİK SİGORTANIZI YAPTIRMAYIN</strong>
+            <a class="btn btn-whatsapp" href="https://wa.me/905077551927?text=Merhaba%2C%20Trafik%20Sigortas%C4%B1%20i%C3%A7in%20teklif%20almak%20istiyorum." target="_blank" rel="noopener">
+              Teklif Al
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hizmetler">
+      <div class="container">
+        <div class="section-head">
+          <h2>Sigorta Çeşitlerimiz</h2>
+          <p>İhtiyacınıza uygun teminat seçenekleriyle anında poliçe ve teklif desteği.</p>
+        </div>
+        <div class="grid-3" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section id="sirketler">
+      <div class="container">
+        <div class="section-head">
+          <h2>Sigorta Şirketlerimiz</h2>
+          <p>Anlaşmalı geniş acente ağıyla karşılaştırmalı teklif avantajı.</p>
+        </div>
+        <div class="partners-box">
+          <div class="partners-grid" id="partnersGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hakkinda">
+      <div class="container">
+        <div class="about-box">
+          <div class="about-top">
+            <h2>Hakkında</h2>
+            <p class="years">1986'dan beri bu sektörün içindeyiz. HATAY / DÖRTYOL'da günümüze kadar (1986 - ∞) devam etmektedir.</p>
+          </div>
+          <div class="about-grid">
+            <div>
+              <h3 style="margin-bottom: 10px;">SAĞLAM GELECEK, GÜVENLİ YAŞAM!</h3>
+              <p style="color: var(--muted); margin-bottom: 16px;">
+                Hayatta her an her şey olabilir... Önemli olan hazırlıklı olmak ve güvende hissetmek.
+                İşte size ve sevdiklerinize güvence sağlayacak sigorta çözümlerimiz:
+              </p>
+              <p style="font-size: 0.9rem; color: var(--muted);">
+                <strong>E-MAIL:</strong> a.aygun@windowslive.com<br />
+                <strong>Bölge:</strong> Bölge Trafik Karşısı / DÖRTYOL<br />
+                <strong>Hat:</strong> 0(507) 755 1927
+              </p>
+            </div>
+            <ul class="checklist">
+              <li>Zorunlu Trafik Sigortası - Trafikte her an yanınızda!</li>
+              <li>Kasko Sigortası - Aracınız bizde, gönlünüz rahat olsun.</li>
+              <li>DASK (Zorunlu Deprem Sigortası) - Eviniz güvende, geleceğiniz sağlam.</li>
+              <li>Konut Sigortası - Evinizi ve içindeki değerleri koruyun.</li>
+              <li>Tarım Sigortası (TARSİM) - Emek verdiğiniz topraklar bizden sorulur.</li>
+              <li>Sağlık Sigortası &amp; Tamamlayıcı Sağlık Sigortası - Sağlığınız en değerli hazineniz.</li>
+              <li>Seyahat Sağlık Sigortası - Dünya üzerinde attığınız her adımda yanınızdayız.</li>
+              <li>Ferdi Kaza Sigortası - Beklenmedik kazalara karşı tam koruma.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim">
+      <div class="container">
+        <div class="section-head">
+          <h2>Adres ve İletişim</h2>
+          <p>Şubemizi ziyaret edin veya doğrudan WhatsApp üzerinden teklif alın.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <div class="agent-card">
+              <div class="agent-role">Adres</div>
+              <div class="agent-name">NUMUNE EVLER MAHALLESİ ŞEHİT A. GAFFAR OKAN CADDESİ NO:1 HATAY/DÖRTYOL</div>
+              <p style="color: var(--muted); font-size: 0.92rem;">(hatay büyükşehir belediyesi zabıta karakolu karşısı)</p>
+            </div>
+
+            <div class="agent-card">
+              <div class="agent-role">İletişim Numarası • Acente Hattı</div>
+              <div class="agent-name">ARİF AYGÜN</div>
+              <div class="agent-phone">0507 755 1927</div>
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="tel:+905077551927">Telefonla Ara</a>
+                <a class="btn btn-whatsapp btn-sm" href="https://wa.me/905077551927?text=Merhaba%20Arif%20Bey%2C%20sigorta%20teklifi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan Yaz</a>
+              </div>
+            </div>
+
+            <div class="agent-card">
+              <div class="agent-role">İletişim Numarası • Sigorta Danışmanı</div>
+              <div class="agent-name">METE AYGÜN</div>
+              <div class="agent-phone">0543 667 6071</div>
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="tel:+905436676071">Telefonla Ara</a>
+                <a class="btn btn-whatsapp btn-sm" href="https://wa.me/905436676071?text=Merhaba%20Mete%20Bey%2C%20sigorta%20teklifi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan Yaz</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="quoteForm">
+            <h3>Hızlı Teklif Formu</h3>
+            <div>
+              <label for="fullName">Ad Soyad</label>
+              <input id="fullName" type="text" required placeholder="Adınız Soyadınız" />
+            </div>
+            <div>
+              <label for="phone">Telefon</label>
+              <input id="phone" type="tel" required placeholder="05xx xxx xx xx" />
+            </div>
+            <div>
+              <label for="branch">Sigorta Çeşidi</label>
+              <select id="branch"></select>
+            </div>
+            <div>
+              <label for="targetAgent">Gönderilecek Hat</label>
+              <select id="targetAgent">
+                <option value="905077551927">Arif Aygün (0507 755 1927)</option>
+                <option value="905436676071">Mete Aygün (0543 667 6071)</option>
+              </select>
+            </div>
+            <div>
+              <label for="note">Plaka / TC / Not</label>
+              <textarea id="note" rows="3" placeholder="Örn: 31 ... plaka, model yılı veya ek bilgi"></textarea>
+            </div>
+            <button class="btn btn-whatsapp" type="submit">WhatsApp ile Teklif Gönder</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-dev">DEVELOPER AND TECHNICIAN : Mete Aygün</div>
+        <div>© 2025 Kapadokya Era Sigorta ARİF AYGÜN Şube Dörtyol. Tüm Hakları Saklıdır.</div>
+      </div>
+      <div>a.aygun@windowslive.com</div>
+    </div>
+  </footer>
+
+  <script>
+    const services = [
+      ["Zorunlu Trafik Sigortası", "Yasal sorumluluk teminatıyla trafikte güvence."],
+      ["Kasko Sigortası", "Çarpma, çalınma, yanma ve doğal afetlere karşı koruma."],
+      ["DASK", "Zorunlu deprem sigortası ile konutunuzu güvence altına alın."],
+      ["Konut Sigortası", "Evinizi ve yapısal teminatlarını kapsamlı koruyun."],
+      ["Eşya Sigortası", "Ev eşyalarınızı yangın, hırsızlık ve hasarlara karşı koruyun."],
+      ["Tamamlayıcı Sağlık Sigortası (TSS)", "Anlaşmalı özel hastanelerde fark ücreti olmadan tedavi."],
+      ["TARSİM (Tarım)", "Bitkisel üretim, sera ve hayvancılık için devlet destekli sigorta."],
+      ["İMM", "İhtiyari Mali Mesuliyet ile yüksek limitli araç koruması."],
+      ["Yol Yardım", "Çekici, lastik ve acil yol destek hizmetleri."],
+      ["İş Yeri Sigortası", "Dükkan, ofis ve ticari varlıklar için tam güvence."],
+      ["Nakliyat Sigortası", "Yurt içi ve yurt dışı yük taşımacılığında güvence."]
+    ];
+
+    const companies = [
+      "ACN TÜRK", "AK", "ALLİANZ", "ANA", "ANKARA", "AVEON", "AXA", "CORPUS",
+      "HDI", "HEPİYİ", "KORU", "MAGDEBURGER", "MAPFRE", "NEOVA", "ORİENT",
+      "PRİVE", "QUICK", "RAY", "SOMPO", "ŞEKER", "TÜRK NİPPON", "TÜRKİYE",
+      "TÜRKİYE KATILIM", "UNİCO", "ZURICH"
+    ];
+
+    const servicesGrid = document.getElementById("servicesGrid");
+    const branchSelect = document.getElementById("branch");
+
+    services.forEach(([title, desc]) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div>
+          <h3>${title}</h3>
+          <p>${desc}</p>
+        </div>
+        <a class="card-link" href="https://wa.me/905077551927?text=${encodeURIComponent("Merhaba, " + title + " için teklif almak istiyorum.")}" target="_blank" rel="noopener">Teklif Al →</a>
+      `;
+      servicesGrid.appendChild(card);
+
+      const opt = document.createElement("option");
+      opt.value = title;
+      opt.textContent = title;
+      branchSelect.appendChild(opt);
+    });
+
+    const partnersGrid = document.getElementById("partnersGrid");
+    companies.forEach((name) => {
+      const el = document.createElement("div");
+      el.className = "partner-pill";
+      el.textContent = name;
+      partnersGrid.appendChild(el);
+    });
+
+    document.getElementById("quoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const branch = document.getElementById("branch").value;
+      const target = document.getElementById("targetAgent").value;
+      const note = document.getElementById("note").value.trim();
+
+      const msg = [
+        "Kapadokya Era Sigorta - Hızlı Teklif Talebi",
+        `Ad Soyad: ${name}`,
+        `Telefon: ${phone}`,
+        `Sigorta Çeşidi: ${branch}`,
+        note ? `Not: ${note}` : ""
+      ].filter(Boolean).join("\n");
+
+      window.open(`https://wa.me/${target}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
