@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kapadokya Era Sigorta - ARİF AYGÜN Şube Dörtyol</title>
-  <link rel="icon" type="image/png" href="arifaygun.png" />
+  <link id="favicon" rel="icon" type="image/jpeg" href="arifaygun.jpg" />
   <meta name="description" content="Dörtyol Kapadokya Era Sigorta - Kapadokya Era sigorta dörtyol. Numune Evler Mahallesi Şehit A. Gaffar Okan Caddesi No:1 Hatay/Dörtyol." />
   <style>
     :root {
@@ -25,7 +25,7 @@
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-    header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo { width: 46px; height: 46px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid var(--line); padding: 4px; }
@@ -33,34 +33,36 @@
     .brand-title { font-weight: 800; font-size: 1.05rem; }
     .brand-sub { font-size: 0.75rem; color: var(--muted); }
     .nav-links { display: flex; gap: 22px; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
-    .nav-cta { padding: 10px 16px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.88rem; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta { padding: 10px 16px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.88rem; white-space: nowrap; }
 
-    .hero { padding: 64px 0 44px; }
+    .hero { padding: 56px 0 36px; }
     .hero-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 40px; box-shadow: var(--shadow); }
     .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.15; margin-bottom: 16px; }
-    .hero-desc { max-width: 720px; color: var(--muted); font-size: 1.04rem; margin-bottom: 24px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero-desc { max-width: 740px; color: var(--muted); font-size: 1.04rem; margin-bottom: 24px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; border: 1px solid var(--line); cursor: pointer; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; border: 1px solid var(--line); cursor: pointer; transition: 0.15s ease; }
     .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-whatsapp { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
     .btn-ghost { background: #fff; color: var(--ink); }
     .urgency-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-radius: 14px; background: #111827; color: #f9fafb; border-left: 5px solid var(--gold); }
 
-    section { padding: 48px 0; }
-    .section-head { margin-bottom: 24px; }
-    .section-head h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.5rem, 2.8vw, 2.15rem); margin-bottom: 6px; }
+    section { padding: 44px 0; }
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-bottom: 6px; }
     .section-head p { color: var(--muted); }
 
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .card h3 { font-size: 1.04rem; margin-bottom: 4px; }
     .card p { font-size: 0.9rem; color: var(--muted); }
     .card-link { font-size: 0.88rem; font-weight: 700; color: var(--accent-2); }
 
     .partners-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
     .partners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-    .partner-item { min-height: 72px; padding: 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; text-align: center; }
-    .partner-item img { max-height: 42px; max-width: 100%; width: auto; object-fit: contain; }
+    .partner-item { min-height: 74px; padding: 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; text-align: center; }
+    .partner-item img { max-height: 44px; max-width: 100%; width: auto; object-fit: contain; }
     .partner-fallback { font-weight: 700; font-size: 0.85rem; color: var(--ink); }
 
     .about-box { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 32px; box-shadow: var(--shadow); }
@@ -73,14 +75,14 @@
     .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
     .agent-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-bottom: 14px; }
     .agent-role { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
-    .agent-name { font-size: 1.15rem; font-weight: 800; margin: 4px 0; }
+    .agent-name { font-size: 1.12rem; font-weight: 800; margin: 4px 0; }
     .agent-phone { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
     .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-sm { padding: 10px 14px; font-size: 0.88rem; flex: 1; }
 
-    form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); display: grid; gap: 12px; }
+    form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); display: grid; gap: 12px; align-content: start; }
     label { font-size: 0.86rem; font-weight: 700; }
-    input, select, textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); font-family: inherit; font-size: 0.94rem; }
+    input, select, textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); font-family: inherit; font-size: 0.94rem; background: #fff; }
 
     footer { margin-top: 40px; background: #0f172a; color: #cbd5e1; padding: 28px 0; font-size: 0.88rem; }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
@@ -93,8 +95,8 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#anasayfa">
-        <img src="arifaygun.png" alt="Kapadokya Era Sigorta" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
-        <div class="brand-badge" style="display:none;">KE</div>
+        <img id="brandLogo" src="arifaygun.jpg" alt="Kapadokya Era Sigorta" class="brand-logo" />
+        <div id="brandFallback" class="brand-badge" style="display:none;">KE</div>
         <div>
           <div class="brand-title">Kapadokya Era Sigorta</div>
           <div class="brand-sub">Dörtyol Sigorta Acentesi • Arif Aygün Şube</div>
@@ -144,7 +146,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Sigorta Şirketlerimiz</h2>
-          <p>Anlaşmalı geniş acente ağıyla karşılaştırmalı teklif avantajı.</p>
+          <p>Anlaşmalı geniş acente ağıyla karşılaştırmalı teklif avantajı (25 şirket).</p>
         </div>
         <div class="partners-box">
           <div class="partners-grid" id="partnersGrid"></div>
@@ -263,17 +265,71 @@
     ];
 
     const companies = [
-      ["ACN TÜRK", "acnturk.png"], ["AK", "ak.png"], ["ALLİANZ", "allianz.png"],
-      ["ANA", "ana.png"], ["ANKARA", "ankara.png"], ["AVEON", "aveon.png"],
-      ["AXA", "axa.png"], ["CORPUS", "corpus.png"], ["HDI", "hdi.png"],
-      ["HEPİYİ", "hepiyi.png"], ["KORU", "koru.png"], ["MAGDEBURGER", "magdeburger.png"],
-      ["MAPFRE", "mapfre.png"], ["NEOVA", "neova.png"], ["ORİENT", "orient.png"],
-      ["PRİVE", "prive.png"], ["QUICK", "quick.png"], ["RAY", "ray.png"],
-      ["SOMPO", "sompo.png"], ["ŞEKER", "seker.png"], ["TÜRK NİPPON", "turknippon.png"],
-      ["TÜRKİYE", "turkiye.png"], ["TÜRKİYE KATILIM", "turkiyekatilim.png"],
-      ["UNİCO", "unico.png"], ["ZURICH", "zurich.png"]
+      ["ACN TÜRK", "acnturk"],
+      ["AK", "ak"],
+      ["ALLİANZ", "allianz"],
+      ["ANA", "ana"],
+      ["ANKARA", "ankara"],
+      ["AVEON", "aveon"],
+      ["AXA", "axa"],
+      ["CORPUS", "corpus"],
+      ["HDI", "hdi"],
+      ["HEPİYİ", "hepiyi"],
+      ["KORU", "koru"],
+      ["MAGDEBURGER", "magdeburger"],
+      ["MAPFRE", "mapfre"],
+      ["NEOVA", "neova"],
+      ["ORİENT", "orient"],
+      ["PRİVE", "prive"],
+      ["QUICK", "quick"],
+      ["RAY", "ray"],
+      ["SOMPO", "sompo"],
+      ["ŞEKER", "seker"],
+      ["TÜRK NİPPON", "turknippon"],
+      ["TÜRKİYE", "turkiye"],
+      ["TÜRKİYE KATILIM", "turkiyekatilim"],
+      ["UNİCO", "unico"],
+      ["ZURICH", "zurich"]
     ];
 
+    function buildCandidates(baseName) {
+      const cap = baseName.charAt(0).toUpperCase() + baseName.slice(1);
+      const list = [];
+      for (const stem of [baseName, cap]) {
+        for (const ext of ["jpg", "jpeg", "png", "webp"]) {
+          list.push(`${stem}.${ext}`);
+        }
+      }
+      return list;
+    }
+
+    function attachSmartImage(imgEl, candidates, onAllFail) {
+      let idx = 0;
+      function tryNext() {
+        if (idx >= candidates.length) {
+          onAllFail();
+          return;
+        }
+        const src = candidates[idx++];
+        imgEl.src = src;
+      }
+      imgEl.addEventListener("error", tryNext);
+      tryNext();
+    }
+
+    // Ana logo ve favicon kontrolü
+    const brandLogo = document.getElementById("brandLogo");
+    const brandFallback = document.getElementById("brandFallback");
+    const favicon = document.getElementById("favicon");
+    attachSmartImage(brandLogo, buildCandidates("arifaygun"), () => {
+      brandLogo.style.display = "none";
+      brandFallback.style.display = "grid";
+    });
+    const favProbe = new Image();
+    favProbe.onload = () => { favicon.href = favProbe.src; };
+    attachSmartImage(favProbe, buildCandidates("arifaygun"), () => {});
+
+    // Hizmet kartları ve form seçimi
     const servicesGrid = document.getElementById("servicesGrid");
     const branchSelect = document.getElementById("branch");
     services.forEach(([title, desc]) => {
@@ -281,19 +337,37 @@
       card.className = "card";
       card.innerHTML = `<div><h3>${title}</h3><p>${desc}</p></div><a class="card-link" href="https://wa.me/905077551927?text=${encodeURIComponent("Merhaba, " + title + " için teklif almak istiyorum.")}" target="_blank" rel="noopener">Teklif Al →</a>`;
       servicesGrid.appendChild(card);
+
       const opt = document.createElement("option");
-      opt.value = title; opt.textContent = title;
+      opt.value = title;
+      opt.textContent = title;
       branchSelect.appendChild(opt);
     });
 
+    // 25 anlaşmalı şirket logosu
     const partnersGrid = document.getElementById("partnersGrid");
-    companies.forEach(([name, file]) => {
+    companies.forEach(([name, slug]) => {
       const el = document.createElement("div");
       el.className = "partner-item";
-      el.innerHTML = `<img src="${file}" alt="${name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><span class="partner-fallback" style="display:none;">${name}</span>`;
+      const img = document.createElement("img");
+      img.alt = `${name} logosu`;
+      img.loading = "lazy";
+      const fallback = document.createElement("span");
+      fallback.className = "partner-fallback";
+      fallback.style.display = "none";
+      fallback.textContent = name;
+
+      el.appendChild(img);
+      el.appendChild(fallback);
       partnersGrid.appendChild(el);
+
+      attachSmartImage(img, buildCandidates(slug), () => {
+        img.style.display = "none";
+        fallback.style.display = "block";
+      });
     });
 
+    // WhatsApp teklif formu
     document.getElementById("quoteForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("fullName").value.trim();
@@ -301,9 +375,14 @@
       const branch = document.getElementById("branch").value;
       const target = document.getElementById("targetAgent").value;
       const note = document.getElementById("note").value.trim();
-      const msg = ["Kapadokya Era Sigorta - Hızlı Teklif Talebi", `Ad Soyad: ${name}`, `Telefon: ${phone}`, `Sigorta Çeşidi: ${branch}`, note ? `Not: ${note}` : ""].filter(Boolean).join("\n");
+      const msg = [
+        "Kapadokya Era Sigorta - Hızlı Teklif Talebi",
+        `Ad Soyad: ${name}`,
+        `Telefon: ${phone}`,
+        `Sigorta Çeşidi: ${branch}`,
+        note ? `Not: ${note}` : ""
+      ].filter(Boolean).join("\n");
       window.open(`https://wa.me/${target}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
   </script>
-</body>
-</html>
+</b
