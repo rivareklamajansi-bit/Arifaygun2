@@ -25,16 +25,31 @@
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-    header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo { width: 46px; height: 46px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid var(--line); padding: 4px; }
-    .brand-badge { width: 46px; height: 46px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; }
-    .brand-title { font-weight: 800; font-size: 1.05rem; }
-    .brand-sub { font-size: 0.75rem; color: var(--muted); }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-logo { width: 46px; height: 46px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid var(--line); padding: 4px; flex-shrink: 0; }
+    .brand-badge { width: 46px; height: 46px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .brand-title { font-weight: 800; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .nav-links { display: flex; gap: 22px; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
     .nav-links a:hover { color: var(--ink); }
-    .nav-cta { padding: 10px 16px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.88rem; white-space: nowrap; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--accent-2);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      border: 1px solid rgba(197, 155, 39, 0.65);
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.22);
+      flex-shrink: 0;
+    }
+    .nav-cta::before { content: "↗"; font-size: 0.92rem; color: #fde68a; }
 
     .hero { padding: 56px 0 36px; }
     .hero-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 40px; box-shadow: var(--shadow); }
@@ -88,7 +103,7 @@
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
     .footer-dev { font-weight: 700; color: #f8fafc; }
 
-    @media (max-width: 780px) { .nav-links { display: none; } .hero-card, .about-box { padding: 24px; } }
+    @media (max-width: 780px) { .nav-links { display: none; } .hero-card, .about-box { padding: 24px; } .brand-title { font-size: 0.96rem; } }
   </style>
 </head>
 <body>
@@ -97,7 +112,7 @@
       <a class="brand" href="#anasayfa">
         <img id="brandLogo" src="./Kapadokyerasigortaarif.jpg?v=1" alt="Kapadokya Era Sigorta" class="brand-logo" />
         <div id="brandFallback" class="brand-badge" style="display:none;">KE</div>
-        <div>
+        <div style="min-width:0;">
           <div class="brand-title">Kapadokya Era Sigorta</div>
           <div class="brand-sub">Dörtyol Sigorta Acentesi • Arif Aygün Şube</div>
         </div>
@@ -146,7 +161,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Sigorta Şirketlerimiz</h2>
-          <p>Anlaşmalı geniş acente ağıyla karşılaştırmalı teklif avantajı (25 şirket).</p>
+          <p>Anlaşmalı geniş acente ağıyla karşılaştırmalı teklif avantajı (24 şirket).</p>
         </div>
         <div class="partners-box">
           <div class="partners-grid" id="partnersGrid"></div>
@@ -289,11 +304,9 @@
       ["TÜRK NİPPON", "Turknipponsigorta.jpg"],
       ["TÜRKİYE", "Turkiyesigorta.jpg"],
       ["TÜRKİYE KATILIM", "Turkiyekatilimsigortasi.jpg"],
-      ["UNİCO", "Unicosigorta.jpg"],
-      ["ZURICH", "Zurichsigorta.jpg"]
+      ["UNİCO", "Unicosigorta.jpg"]
     ];
 
-    // Ana logo yedeği
     const brandLogo = document.getElementById("brandLogo");
     const brandFallback = document.getElementById("brandFallback");
     brandLogo.addEventListener("error", () => {
@@ -301,7 +314,6 @@
       brandFallback.style.display = "grid";
     });
 
-    // Hizmet kartları ve form seçimi
     const servicesGrid = document.getElementById("servicesGrid");
     const branchSelect = document.getElementById("branch");
     services.forEach(([title, desc]) => {
@@ -316,7 +328,6 @@
       branchSelect.appendChild(opt);
     });
 
-    // 25 anlaşmalı şirket logosu
     const partnersGrid = document.getElementById("partnersGrid");
     companyLogos.forEach(([name, file]) => {
       const el = document.createElement("div");
@@ -340,7 +351,6 @@
       partnersGrid.appendChild(el);
     });
 
-    // WhatsApp teklif formu
     document.getElementById("quoteForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("fullName").value.trim();
