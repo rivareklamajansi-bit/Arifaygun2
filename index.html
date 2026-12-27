@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kapadokya Era Sigorta - ARİF AYGÜN Şube Dörtyol</title>
-  <link id="favicon" rel="icon" type="image/png" href="./Kapadokya-logo.png?v=3" />
-  <meta name="description" content="Dörtyol Kapadokya Era Sigorta - Kapadokya Era sigorta dörtyol. Numune Evler Mahallesi Şehit A. Gaffar Okan Caddesi No:1 Hatay/Dörtyol." />
+  <title>Kapadokya Era Sigorta Dörtyol - ARİF AYGÜN Şube</title>
+  <link id="favicon" rel="icon" type="image/png" href="./Kapadokya-logo.png?v=4" />
+  <meta name="description" content="Kapadokya Era Sigorta Dörtyol. Numune Evler Mahallesi Şehit A. Gaffar Okan Caddesi No:1 Hatay/Dörtyol." />
   <style>
     :root {
       --bg: #f5f6f7;
@@ -66,7 +66,18 @@
     .hero { padding: 56px 0 36px; }
     .hero-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 40px; box-shadow: var(--shadow); }
     .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero-heading { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+    .hero-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #dc2626;
+      background: #000;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.15; }
     .hero-desc { max-width: 740px; color: var(--muted); font-size: 1.04rem; margin-bottom: 24px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; border: 1px solid var(--line); cursor: pointer; transition: 0.15s ease; }
@@ -96,6 +107,10 @@
     .about-top { text-align: center; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
     .about-top .years { font-weight: 700; color: var(--muted); margin-top: 6px; }
     .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+    .mv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .mv-card { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .mv-card h3 { font-size: 1rem; letter-spacing: 0.04em; margin-bottom: 8px; color: var(--accent); }
+    .mv-card p { font-size: 0.93rem; color: var(--muted); }
     .checklist { list-style: none; display: grid; gap: 10px; font-size: 0.94rem; }
     .checklist li::before { content: "✓ "; color: var(--accent-2); font-weight: 800; }
 
@@ -106,6 +121,10 @@
     .agent-phone { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
     .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-sm { padding: 10px 14px; font-size: 0.88rem; flex: 1; }
+
+    .hours-list { list-style: none; display: grid; gap: 6px; margin-top: 8px; font-size: 0.93rem; color: var(--muted); }
+    .hours-list li { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 4px; }
+    .hours-list strong { color: var(--ink); }
 
     form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); display: grid; gap: 12px; align-content: start; }
     label { font-size: 0.86rem; font-weight: 700; }
@@ -122,11 +141,11 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#anasayfa">
-        <img id="brandLogo" src="./Kapadokya-logo.png?v=3" alt="Kapadokya Era Sigorta" class="brand-logo" />
+        <img id="brandLogo" src="./Kapadokya-logo.png?v=4" alt="Kapadokya Era Sigorta" class="brand-logo" />
         <div id="brandFallback" class="brand-badge" style="display:none;">KE</div>
         <div style="min-width:0;">
-          <div class="brand-title">Kapadokya Era Sigorta</div>
-          <div class="brand-sub">Dörtyol Sigorta Acentesi • Arif Aygün Şube</div>
+          <div class="brand-title">Kapadokya Era Sigorta Dörtyol</div>
+          <div class="brand-sub">Sigorta Acentesi • Arif Aygün Şube</div>
         </div>
       </a>
       <nav class="nav-links">
@@ -145,7 +164,10 @@
       <div class="container">
         <div class="hero-card">
           <div class="eyebrow">Dörtyol / Hatay • Sigorta Acentesi</div>
-          <h1>Dörtyol Kapadokya Era Sigorta Kapadokya Era sigorta dörtyol</h1>
+          <div class="hero-heading">
+            <img src="./Kapadokya-logo.png?v=4" alt="Kapadokya Era Sigorta Logosu" class="hero-logo" onerror="this.style.display='none'" />
+            <h1>Kapadokya Era Sigorta Dörtyol</h1>
+          </div>
           <p class="hero-desc">Aracınız, eviniz, sağlığınız ve işletmeniz için doğru teminatı hızlıca karşılaştırıyor; poliçeden hasar sürecine kadar şeffaf ve ulaşılabilir acente desteği sunuyoruz.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#teklif">Hızlı Teklif İste</a>
@@ -173,7 +195,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Sigorta Şirketlerimiz</h2>
-          <p>Anlaşmalı geniş acente ağıyla karşılaştırmalı teklif avantajı (24 şirket).</p>
+          <p>Anlaşmalı geniş acente ağıyla karşılaştırmalı teklif avantajı (26 şirket).</p>
         </div>
         <div class="partners-box">
           <div class="partners-grid" id="partnersGrid"></div>
@@ -193,7 +215,8 @@
               <h3 style="margin-bottom:10px;">SAĞLAM GELECEK, GÜVENLİ YAŞAM!</h3>
               <p style="color:var(--muted);margin-bottom:16px;">Hayatta her an her şey olabilir... Önemli olan hazırlıklı olmak ve güvende hissetmek. İşte size ve sevdiklerinize güvence sağlayacak sigorta çözümlerimiz:</p>
               <p style="font-size:0.9rem;color:var(--muted);">
-                <strong>E-MAIL:</strong> a.aygun@windowslive.com<br />
+                <strong>Arif Aygün E-Mail:</strong> a.aygun@windowslive.com<br />
+                <strong>Mete Aygün E-Mail:</strong> mete_aygun@hotmail.com<br />
                 <strong>Bölge:</strong> Bölge Trafik Karşısı / DÖRTYOL<br />
                 <strong>Hat:</strong> 0(507) 755 1927
               </p>
@@ -209,6 +232,17 @@
               <li>Ferdi Kaza Sigortası - Beklenmedik kazalara karşı tam koruma.</li>
             </ul>
           </div>
+
+          <div class="mv-grid">
+            <div class="mv-card">
+              <h3>MİSYONUMUZ</h3>
+              <p>Kapadokya Era Sigorta olarak, bireylerin ve işletmelerin karşılaşabileceği her türlü riske karşı güvenilir, hızlı ve çözüm odaklı sigorta hizmetleri sunmak için varız. Müşteri memnuniyetini her zaman ön planda tutarak, hayatın her anında yanlarında olmayı ve güven vermeyi ilke ediniyoruz.</p>
+            </div>
+            <div class="mv-card">
+              <h3>VİZYONUMUZ</h3>
+              <p>Sigortacılık sektöründe yenilikçi ve güvenilir çözümler sunarak, Kapadokya'nın ruhuna yakışır şekilde insanların ve kurumların geleceğe güvenle bakmasını sağlamak ve bölgemizde en çok tercih edilen sigorta markası olmak.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -217,15 +251,33 @@
       <div class="container">
         <div class="section-head">
           <h2>Adres ve İletişim</h2>
-          <p>Şubemizi ziyaret edin veya doğrudan WhatsApp üzerinden teklif alın.</p>
+          <p>Şubemizi ziyaret edin, konuma tıklayın veya doğrudan WhatsApp üzerinden teklif alın.</p>
         </div>
         <div class="contact-grid">
           <div>
             <div class="agent-card">
-              <div class="agent-role">Adres</div>
+              <div class="agent-role">Adres &amp; Konum</div>
               <div class="agent-name">NUMUNE EVLER MAHALLESİ ŞEHİT A. GAFFAR OKAN CADDESİ NO:1 HATAY/DÖRTYOL</div>
-              <p style="color:var(--muted);font-size:0.92rem;">(hatay büyükşehir belediyesi zabıta karakolu karşısı)</p>
+              <p style="color:var(--muted);font-size:0.92rem;margin-bottom:8px;">(hatay büyükşehir belediyesi zabıta karakolu karşısı)</p>
+              <p style="color:var(--muted);font-size:0.84rem;margin-bottom:12px;">Harita kaydı eski adıyla (Sigorta Lion) açılabilir; şubemiz Kapadokya Era Sigorta Dörtyol'dur.</p>
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="https://maps.app.goo.gl/zjNSiERhL3DpZ1dr8" target="_blank" rel="noopener">Konumu Haritada Aç</a>
+              </div>
             </div>
+
+            <div class="agent-card">
+              <div class="agent-role">Çalışma Saatleri</div>
+              <ul class="hours-list">
+                <li><span>Pazartesi</span><strong>08.00 - 17.30</strong></li>
+                <li><span>Salı</span><strong>08.00 - 17.30</strong></li>
+                <li><span>Çarşamba</span><strong>08.00 - 17.30</strong></li>
+                <li><span>Perşembe</span><strong>08.00 - 17.30</strong></li>
+                <li><span>Cuma</span><strong>08.00 - 17.30</strong></li>
+                <li><span>Cumartesi</span><strong>08.00 - 12.00</strong></li>
+                <li><span>Pazar</span><strong>Kapalı</strong></li>
+              </ul>
+            </div>
+
             <div class="agent-card">
               <div class="agent-role">İletişim Numarası • Acente Hattı</div>
               <div class="agent-name">ARİF AYGÜN</div>
@@ -265,14 +317,13 @@
       </div>
     </section>
   </main>
-
   <footer>
     <div class="container footer-inner">
       <div>
         <div class="footer-dev">DEVELOPER AND TECHNICIAN : Mete Aygün</div>
         <div>© 2025 Kapadokya Era Sigorta ARİF AYGÜN Şube Dörtyol. Tüm Hakları Saklıdır.</div>
       </div>
-      <div>a.aygun@windowslive.com</div>
+      <div>a.aygun@windowslive.com • mete_aygun@hotmail.com</div>
     </div>
   </footer>
 
@@ -291,11 +342,12 @@
       ["Nakliyat Sigortası", "Yurt içi ve yurt dışı yük taşımacılığında güvence."]
     ];
 
-    const VER = "v=1";
+    const VER = "v=4";
     const companyLogos = [
       ["ACN TÜRK", "Acnturk.jpg"],
       ["AK", "Aksigorta.jpg"],
       ["ALLİANZ", "Allianz.jpg"],
+      ["ANADOLU", "Anadolu.jpg"],
       ["ANA", "Anasigorta.jpg"],
       ["ANKARA", "Ankarasigorta.jpg"],
       ["AVEON", "Aveonsigorta.jpg"],
@@ -316,7 +368,8 @@
       ["TÜRK NİPPON", "Turknipponsigorta.jpg"],
       ["TÜRKİYE", "Turkiyesigorta.jpg"],
       ["TÜRKİYE KATILIM", "Turkiyekatilimsigortasi.jpg"],
-      ["UNİCO", "Unicosigorta.jpg"]
+      ["UNİCO", "Unicosigorta.jpg"],
+      ["ZURICH", "Zurichsigorta.jpg"]
     ];
 
     const brandLogo = document.getElementById("brandLogo");
