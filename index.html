@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kapadokya Era Sigorta - ARİF AYGÜN Şube Dörtyol</title>
-  <link id="favicon" rel="icon" type="image/jpeg" href="arifaygun.jpg" />
+  <link id="favicon" rel="icon" type="image/jpeg" href="./Kapadokyerasigortaarif.jpg" />
   <meta name="description" content="Dörtyol Kapadokya Era Sigorta - Kapadokya Era sigorta dörtyol. Numune Evler Mahallesi Şehit A. Gaffar Okan Caddesi No:1 Hatay/Dörtyol." />
   <style>
     :root {
@@ -95,7 +95,7 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#anasayfa">
-        <img id="brandLogo" src="arifaygun.jpg" alt="Kapadokya Era Sigorta" class="brand-logo" />
+        <img id="brandLogo" src="./Kapadokyerasigortaarif.jpg?v=1" alt="Kapadokya Era Sigorta" class="brand-logo" />
         <div id="brandFallback" class="brand-badge" style="display:none;">KE</div>
         <div>
           <div class="brand-title">Kapadokya Era Sigorta</div>
@@ -264,70 +264,42 @@
       ["Nakliyat Sigortası", "Yurt içi ve yurt dışı yük taşımacılığında güvence."]
     ];
 
-    const companies = [
-      ["ACN TÜRK", "acnturk"],
-      ["AK", "ak"],
-      ["ALLİANZ", "allianz"],
-      ["ANA", "ana"],
-      ["ANKARA", "ankara"],
-      ["AVEON", "aveon"],
-      ["AXA", "axa"],
-      ["CORPUS", "corpus"],
-      ["HDI", "hdi"],
-      ["HEPİYİ", "hepiyi"],
-      ["KORU", "koru"],
-      ["MAGDEBURGER", "magdeburger"],
-      ["MAPFRE", "mapfre"],
-      ["NEOVA", "neova"],
-      ["ORİENT", "orient"],
-      ["PRİVE", "prive"],
-      ["QUICK", "quick"],
-      ["RAY", "ray"],
-      ["SOMPO", "sompo"],
-      ["ŞEKER", "seker"],
-      ["TÜRK NİPPON", "turknippon"],
-      ["TÜRKİYE", "turkiye"],
-      ["TÜRKİYE KATILIM", "turkiyekatilim"],
-      ["UNİCO", "unico"],
-      ["ZURICH", "zurich"]
+    const VER = "v=1";
+    const companyLogos = [
+      ["ACN TÜRK", "Acnturk.jpg"],
+      ["AK", "Aksigorta.jpg"],
+      ["ALLİANZ", "Allianz.jpg"],
+      ["ANA", "Anasigorta.jpg"],
+      ["ANKARA", "Ankarasigorta.jpg"],
+      ["AVEON", "Aveonsigorta.jpg"],
+      ["AXA", "Axasigorta.jpg"],
+      ["CORPUS", "Corpussigorta.jpg"],
+      ["HDI", "Hdisigorta.jpg"],
+      ["HEPİYİ", "Hepiyisigorta.jpg"],
+      ["KORU", "Korusigorta.jpg"],
+      ["MAGDEBURGER", "magdeburgersigorta.jpg"],
+      ["MAPFRE", "Mapfresigorta.jpg"],
+      ["NEOVA", "Neova.jpg"],
+      ["ORİENT", "Arientsigorta.jpg"],
+      ["PRİVE", "Privesigorta.jpg"],
+      ["QUICK", "Quciksigorta.jpg"],
+      ["RAY", "Raysigorta.jpg"],
+      ["SOMPO", "Somposigorta.jpg"],
+      ["ŞEKER", "Sekersigorta.jpg"],
+      ["TÜRK NİPPON", "Turknipponsigorta.jpg"],
+      ["TÜRKİYE", "Turkiyesigorta.jpg"],
+      ["TÜRKİYE KATILIM", "Turkiyekatilimsigortasi.jpg"],
+      ["UNİCO", "Unicosigorta.jpg"],
+      ["ZURICH", "Zurichsigorta.jpg"]
     ];
 
-    function buildCandidates(baseName) {
-      const cap = baseName.charAt(0).toUpperCase() + baseName.slice(1);
-      const list = [];
-      for (const stem of [baseName, cap]) {
-        for (const ext of ["jpg", "jpeg", "png", "webp"]) {
-          list.push(`${stem}.${ext}`);
-        }
-      }
-      return list;
-    }
-
-    function attachSmartImage(imgEl, candidates, onAllFail) {
-      let idx = 0;
-      function tryNext() {
-        if (idx >= candidates.length) {
-          onAllFail();
-          return;
-        }
-        const src = candidates[idx++];
-        imgEl.src = src;
-      }
-      imgEl.addEventListener("error", tryNext);
-      tryNext();
-    }
-
-    // Ana logo ve favicon kontrolü
+    // Ana logo yedeği
     const brandLogo = document.getElementById("brandLogo");
     const brandFallback = document.getElementById("brandFallback");
-    const favicon = document.getElementById("favicon");
-    attachSmartImage(brandLogo, buildCandidates("arifaygun"), () => {
+    brandLogo.addEventListener("error", () => {
       brandLogo.style.display = "none";
       brandFallback.style.display = "grid";
     });
-    const favProbe = new Image();
-    favProbe.onload = () => { favicon.href = favProbe.src; };
-    attachSmartImage(favProbe, buildCandidates("arifaygun"), () => {});
 
     // Hizmet kartları ve form seçimi
     const servicesGrid = document.getElementById("servicesGrid");
@@ -346,10 +318,11 @@
 
     // 25 anlaşmalı şirket logosu
     const partnersGrid = document.getElementById("partnersGrid");
-    companies.forEach(([name, slug]) => {
+    companyLogos.forEach(([name, file]) => {
       const el = document.createElement("div");
       el.className = "partner-item";
       const img = document.createElement("img");
+      img.src = `./${file}?${VER}`;
       img.alt = `${name} logosu`;
       img.loading = "lazy";
       const fallback = document.createElement("span");
@@ -357,14 +330,14 @@
       fallback.style.display = "none";
       fallback.textContent = name;
 
-      el.appendChild(img);
-      el.appendChild(fallback);
-      partnersGrid.appendChild(el);
-
-      attachSmartImage(img, buildCandidates(slug), () => {
+      img.addEventListener("error", () => {
         img.style.display = "none";
         fallback.style.display = "block";
       });
+
+      el.appendChild(img);
+      el.appendChild(fallback);
+      partnersGrid.appendChild(el);
     });
 
     // WhatsApp teklif formu
@@ -385,4 +358,5 @@
       window.open(`https://wa.me/${target}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
   </script>
-</b
+</body>
+</html>
